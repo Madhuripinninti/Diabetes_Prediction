@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction Result</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0d6efd;
+            margin-top: 50px;
+            font-size: 3rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            padding-bottom: 40px;
+        }
+
+        .result-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .result-card p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .prediction {
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .positive {
+            background-color: #28a745;
+        }
+
+        .negative {
+            background-color: #ff3b3b;
+        }
+
+        .minion-gif {
+            display: block;
+            margin: 20px auto;
+            width: 200px;
+        }
+
+        .recommendation-title {
+            font-size: 1.3rem;
+            color: #0d6efd;
+            margin-top: 20px;
+        }
+
+        .recommendation-content {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #333;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 8px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background-color: #0d6efd;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin-top: 30px;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Diabetes Prediction Result</h1>
+    
+    <div class="container">
+
+        <!-- Prediction Result Card -->
+        <div class="result-card">
+            <h3>Diabetes Prediction:</h3>
+            <div class="prediction {% if prediction == 1 %}negative{% else %}positive{% endif %}">
+                {% if prediction == 1 %}
+                    Positive (Diabetic)
+                    <!-- Sad Minion GIF for Diabetic -->
+                    <img src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fstablediffusionweb.com%2Fimage%2F7194715-minion-s-sad-emotion&psig=AOvVaw3Ozh8z2vJRowL4nBO2pYT4&ust=1736073016395000&source=images&cd=vfe&opi=89978449&ved=0CBAQjRxqFwoTCLCu8JDu24oDFQAAAAAdAAAAABAE" alt="Sad Minion" class="minion-gif">
+                {% else %}
+                    Negative (Non-diabetic)
+                    <!-- Celebration Minion GIF for Non-diabetic -->
+                    <img src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwallpapers.com%2Fwallpapers%2Fminions-celebrating-party-0xfuy6k6cr0mpil2.html&psig=AOvVaw3Z5FpaFde45vil_G0dJ4qJ&ust=1736073185918000&source=images&cd=vfe&opi=89978449&ved=0CBMQjRxqFwoTCMj8--Tu24oDFQAAAAAdAAAAABAE" alt="Celebration Minion" class="minion-gif">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Medicine Recommendation Card -->
+        <div class="result-card">
+            <h3 class="recommendation-title">Medicine Recommendation:</h3>
+            <p class="recommendation-content">{{ recommendation['medicine'] }}</p>
+        </div>
+
+        <!-- Lifestyle Recommendation Card -->
+        <div class="result-card">
+            <h3 class="recommendation-title">Lifestyle Recommendations:</h3>
+            <p class="recommendation-content">{{ recommendation['lifestyle'] }}</p>
+        </div>
+
+        <!-- Back Button -->
+        <a href="/" class="back-btn">Go Back to Home</a>
+
+    </div>
+
+</body>
+</html>
